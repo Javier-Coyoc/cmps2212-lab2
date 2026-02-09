@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="title">DOM Selection Lab</title>
+</head>
+<body>
+    <h1 id="title">DOM Selection Lab</h1>
+    <p class="info">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod voluptate fugit vel culpa soluta ullam, voluptatibus harum accusamus impedit dicta laudantium quibusdam perspiciatis reprehenderit ipsum magni, fuga, rerum earum. Ipsa!</p>
+    <p class="info">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod voluptate fugit vel culpa soluta ullam, voluptatibus harum accusamus impedit dicta laudantium quibusdam perspiciatis reprehenderit ipsum magni, fuga, rerum earum. Ipsa!</p>
+    <p class="info">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod voluptate fugit vel culpa soluta ullam, voluptatibus harum accusamus impedit dicta laudantium quibusdam perspiciatis reprehenderit ipsum magni, fuga, rerum earum. Ipsa!</p>
+
+    <div id="container">
+        <button class="action-btn">Button</button>
+        <button class="action-btn">Button</button>
+        <button id="special-btn">Button</button>
+    </div>
+    <script defer>
+        title = document.getElementById("title")
+        if (title) {
+            console.log("Title:", title)
+        } else {
+            console.error("Error: Title element not found")
+        }
+        firstParagraph = document.querySelector("info")
+        if (firstParagraph) {
+            console.log("1st paragraph:", firstParagraph)
+        } else {
+            console.error("Error: Paragraph with class 'info' not found")
+        }
+        buttons = document.querySelectorAll("action-btn")
+        if (buttons.length > 0) {
+            console.log("Buttons:", buttons)
+        } else {
+            console.error("Error: no elements with class action-btn found")
+        }
+    </script>
+</body>
+</html>

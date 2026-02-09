@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .highlight {
+            background-color: yellow;
+            padding: 10px;
+            border-left: 4px solid orange;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="page-title">Text Highlighter</h1>
+
+    <p class="paragraph">first paragraph</p>
+    <p class="paragraph">Second paragraph</p>
+    <p class="paragraph">Third paragraph</p>
+    <p class="paragraph">Fourth paragraph</p>
+
+    <button id="highlight-btn">Highlight All</button>
+    <button id="clear-btn">Clear Highlights</button>
+    <button id="toggle-btn">Toggle First Paragraph</button>
+    
+    <script defer>
+        paragraphs = document.querySelectorAll(".paragraph");
+        if (paragraphs.length === 0) {
+            console.error("query selector found no paragraphs")
+        }
+        firstPara = document.querySelector(".paragraph")
+        highlightBtn = document.getElementById("highlight-btn")
+        clearBtn = document.getElementById("clear-btn")
+        toggleBtn = document.getElementById("toggle-btn")
+        if (!firstPara) {
+            console.error("There are no paragraphs with class .paragraph")
+        }
+        if (!highlightBtn){
+            console.error("highlightbtn could not be found")
+        }
+        if (!clearBtn) {
+            console.error("Could not find clearbtn")
+        } 
+        if (!toggleBtn) {
+            console.error("Could not find togglebtn")
+        }
+        
+        highlightBtn.addEventListener('click', () => {
+            paragraphs.forEach(p => {
+            p.classList.add("highlight");
+            });
+        });
+
+        clearBtn.addEventListener("click", () => {
+            paragraphs.forEach(p => {
+                p.classList.remove("highlight")
+            })
+        });
+
+        toggleBtn.addEventListener("click", () => {
+            firstPara.classList.toggle("highlight")
+        });
+
+        
+    </script>
+</body>
+</html>
